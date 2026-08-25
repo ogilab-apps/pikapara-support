@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pikapara（ピカパラ）サポート</title>
+  <style>
+    :root {
+        --bg: #ffffff;
+        --card: #f8f8f8;
+        --border: #ececec;
+        --text: #1c2a3a;
+        --muted: #737373;
+        --accent: #E8433F;
+        --link: #C62828;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121413;
+        --card: #1c1f1e;
+        --border: #2a2e2c;
+        --text: #f2f4f3;
+        --muted: #9aa19e;
+        --accent: #FF6B66;
+        --link: #FF8A85;
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      line-height: 1.9;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+    .brand { font-weight: 700; font-size: 24px; letter-spacing: 0.02em; }
+    .brand a { color: var(--text); text-decoration: none; }
+    .brand .tail { color: var(--accent); }
+    .tagline { color: var(--muted); margin-top: 4px; }
+    .lang { font-size: 13px; margin-top: 8px; }
+    h1 { font-size: 28px; margin: 32px 0 8px; letter-spacing: 0.02em; }
+    .date { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+    h2 { font-size: 19px; margin: 40px 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); }
+    p, li { font-size: 15.5px; }
+    ul { padding-left: 24px; margin: 8px 0; }
+    .note, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+    }
+    a { color: var(--link); }
+    footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">Pika<span class="tail">para</span></div>
+    <p class="tagline">いっしゅんで おぼえる、あたまの トレーニング。</p>
+
+    <h2>アプリについて</h2>
+    <p>
+      ピカパラは、一瞬だけ見せた絵や数字を、消えたあとに答える知育アプリです。
+      瞬間記憶（フラッシュイラスト）とフラッシュ暗算の2つを、未就学のお子さまから大人まで遊べます。
+      記録はすべて端末内に保存され、オフラインでご利用いただけます。
+    </p>
+
+    <h2>お問い合わせ</h2>
+    <div class="card">
+      <p>ご意見・ご要望・不具合のご報告は、メールでお気軽にご連絡ください。</p>
+      <p>メール: <a href="mailto:ogilab.apps@gmail.com">ogilab.apps@gmail.com</a></p>
+    </div>
+
+    <h2>プライバシーポリシー</h2>
+    <p><a href="./privacy.html">プライバシーポリシー</a></p>
+
+    <h2 lang="en">English</h2>
+    <p lang="en">
+      Pikapara is a flash-memory and mental-arithmetic trainer for children and adults.
+      All records are stored on your device and the app works offline.<br />
+      For support, feedback, or bug reports, email <a href="mailto:ogilab.apps@gmail.com">ogilab.apps@gmail.com</a>.<br />
+      <a href="./privacy-en.html">Privacy Policy</a>
+    </p>
+    <footer>© 2026 Pikapara</footer>
+  </main>
+</body>
+</html>
