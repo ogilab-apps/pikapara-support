@@ -1,91 +1,287 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pikapara（ピカパラ）サポート</title>
-  <style>
-    :root {
-        --bg: #ffffff;
-        --card: #f8f8f8;
-        --border: #ececec;
-        --text: #1c2a3a;
-        --muted: #737373;
-        --accent: #E8433F;
-        --link: #C62828;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121413;
-        --card: #1c1f1e;
-        --border: #2a2e2c;
-        --text: #f2f4f3;
-        --muted: #9aa19e;
-        --accent: #FF6B66;
-        --link: #FF8A85;
-      }
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
-      line-height: 1.9;
-    }
-    main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
-    .brand { font-weight: 700; font-size: 24px; letter-spacing: 0.02em; }
-    .brand a { color: var(--text); text-decoration: none; }
-    .brand .tail { color: var(--accent); }
-    .tagline { color: var(--muted); margin-top: 4px; }
-    .lang { font-size: 13px; margin-top: 8px; }
-    h1 { font-size: 28px; margin: 32px 0 8px; letter-spacing: 0.02em; }
-    .date { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
-    h2 { font-size: 19px; margin: 40px 0 12px; padding-left: 12px; border-left: 4px solid var(--accent); }
-    p, li { font-size: 15.5px; }
-    ul { padding-left: 24px; margin: 8px 0; }
-    .note, .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin: 24px 0;
-      font-size: 15px;
-    }
-    a { color: var(--link); }
-    footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ピカパラ｜瞬間記憶とフラッシュ暗算の知育アプリ（iPhone・iPad）</title>
+<meta name="description" content="一瞬だけ光る絵・数字・色を、頭の中に残す。フラッシュイラスト・フラッシュ暗算・フラッシュキューブの3つのあそびで、幼稚園から大人まで42段階。広告なし・アカウント登録なし。iPhone・iPad 対応。">
+<link rel="canonical" href="https://ogilab-apps.github.io/pikapara-support/">
+<link rel="alternate" hreflang="ja" href="https://ogilab-apps.github.io/pikapara-support/">
+<link rel="alternate" hreflang="en" href="https://ogilab-apps.github.io/pikapara-support/en.html">
+<meta name="apple-itunes-app" content="app-id=6805305094">
+<meta name="theme-color" content="#41757E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ピカパラ">
+<meta property="og:title" content="ピカパラ｜瞬間記憶とフラッシュ暗算の知育アプリ（iPhone・iPad）">
+<meta property="og:description" content="一瞬だけ光る絵・数字・色を、頭の中に残す。フラッシュイラスト・フラッシュ暗算・フラッシュキューブの3つのあそびで、幼稚園から大人まで42段階。広告なし・アカウント登録なし。iPhone・iPad 対応。">
+<meta property="og:url" content="https://ogilab-apps.github.io/pikapara-support/">
+<meta property="og:image" content="https://ogilab-apps.github.io/pikapara-support/assets/og-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/favicon.png">
+<link rel="apple-touch-icon" href="./assets/icon.png">
+<style>
+@font-face { font-family: 'Dot'; src: url('./assets/dotgothic16.woff2') format('woff2'); font-display: swap; }
+:root { --ink: #17191F; --cream: #F1EDE6; --shadow: rgba(23, 25, 31, 0.25); --link: #C62828; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--cream); color: var(--ink); line-height: 1.85; font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif; }
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); }
+.px { font-family: 'Dot', -apple-system, "Hiragino Sans", sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+.pixel { image-rendering: pixelated; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.sec { position: relative; overflow: hidden; padding: 72px 0; }
+.sec > .wrap { position: relative; }
+/* 色の組（地の色 --mode と、文字の影 --shade）。地を塗るのは .sec.color だけ（カードやしるしは変数だけ使う） */
+.teal { --shade: #2E5A61; --mode: #41757E; }
+.red { --shade: #8E1F2B; --mode: #E8433F; }
+.blue { --shade: #1B2F6E; --mode: #2F6BEF; }
+.purple { --shade: #4B2A82; --mode: #9161D9; }
+.green { --shade: #1F5E3A; --mode: #2FA84F; }
+.sec.color { background: var(--mode); color: #fff; }
+.cream { background: var(--cream); --shade: rgba(23, 25, 31, 0.14); }
+/* 見出しは語の途中で折らない（「すごろ／く」と折れた）。折ってよい所は空白か、見えない区切り（\u200B）にしておく */
+.kicker, .title, .hero h1, .pill, .game-head h3 { word-break: keep-all; overflow-wrap: anywhere; }
+.kicker { font-size: clamp(18px, 2.6vw, 26px); line-height: 1.4; }
+.title { font-size: clamp(40px, 7vw, 72px); line-height: 1.15; margin-top: 4px; }
+.color .kicker { text-shadow: 0 3px 0 var(--shade); }
+.color .title { text-shadow: 0 5px 0 var(--shade), 0 10px 0 var(--shadow); }
+.cream .title { text-shadow: 0 5px 0 var(--shade); }
+.spark { position: absolute; pointer-events: none; opacity: 0.16; image-rendering: pixelated; }
+
+/* はじめ */
+.hero { background: #41757E; --shade: #2E5A61; color: #fff; padding: 20px 0 80px; position: relative; overflow: hidden; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 28px; }
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-size: 26px; text-shadow: 0 3px 0 var(--shade); }
+.brand img { width: 52px; height: 52px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--shadow); }
+.bar .lang { color: #fff; font-size: 16px; text-underline-offset: 4px; }
+.hero-grid { display: grid; gap: 44px; align-items: center; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.05fr 1fr; } }
+.hero .small { display: block; font-size: clamp(30px, 4.4vw, 44px); text-shadow: 0 3px 0 var(--shade); }
+.hero .big { display: block; font-size: clamp(88px, 14vw, 152px); line-height: 1.02; text-shadow: 0 7px 0 var(--shade), 0 13px 0 var(--shadow); }
+.pill { display: inline-block; background: var(--ink); padding: 4px; clip-path: polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px); margin-top: 18px; }
+.pill > span { display: block; background: #fff; color: var(--shade); padding: 6px 14px; font-size: clamp(16px, 2.2vw, 21px); line-height: 1.4; }
+.lead { font-size: 18px; margin: 22px 0 26px; max-width: 32em; }
+.btn { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; padding: 16px 28px 15px; font-size: 21px;
+  clip-path: polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px),0 6px,6px 6px); box-shadow: inset 0 -5px 0 rgba(255, 255, 255, 0.12); }
+.btn:hover, .btn:focus-visible { background: #2B303A; }
+.btn::after { content: ' ▶'; }
+.hero .note { margin-top: 14px; font-size: 15px; }
+.media { justify-self: center; width: min(100%, 500px); }
+.media.phone { width: min(78%, 340px); }
+
+/* 端末・動画の枠（インクの縁・白い縁・角を1段欠く） */
+.frame { filter: drop-shadow(10px 12px 0 var(--shadow)); }
+.frame > div { background: var(--ink); padding: 4px; clip-path: polygon(10px 0,calc(100% - 10px) 0,calc(100% - 10px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 10px),0 calc(100% - 10px),0 10px,10px 10px); }
+.frame > div > div { background: #fff; padding: 9px; }
+.pv-still { display: none; }
+@media (prefers-reduced-motion: reduce) { .pv { display: none; } .pv-still { display: block; } }
+
+/* 白いカード */
+.card { background: #fff; color: var(--ink); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--shadow); }
+.card-body { padding: 20px 22px; }
+.card-body p + p { margin-top: 10px; }
+.muted { color: #4B5160; font-size: 15px; }
+.tag { display: inline-block; background: var(--ink); color: #fff; padding: 2px 10px; font-size: 15px; line-height: 1.6; }
+
+/* 3つのあそび */
+.cards { display: grid; gap: 30px; margin-top: 40px; }
+/* 3列はモード名が1行に入る幅から（「フラッシュイラス／ト」と折れた） */
+@media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) and (max-width: 999px) { .cards { max-width: 560px; } }
+.game { display: flex; flex-direction: column; }
+.game-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--mode); border-bottom: 4px solid var(--ink); color: #fff; }
+.game-head img { width: 44px; height: 44px; }
+.game-head h3 { font-size: 22px; line-height: 1.3; white-space: nowrap; text-shadow: 0 3px 0 var(--shade); }
+.game .card-body { flex: 1; }
+.game .shot { padding: 4px 22px 26px; }
+.game .shot .frame { width: min(72%, 230px); margin: 0 auto; }
+
+/* 2列（文とスクショ） */
+.split { display: grid; gap: 40px; align-items: center; margin-top: 36px; }
+@media (min-width: 880px) { .split { grid-template-columns: 1.1fr 1fr; } }
+.split .media { width: min(70%, 300px); }
+.split .media.tablet { width: min(100%, 440px); }
+.bands { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.bands span { background: var(--cream); border: 3px solid var(--ink); padding: 3px 12px; font-size: 16px; }
+
+/* ドット絵 */
+.glyphs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px 10px; margin-top: 36px; }
+@media (min-width: 720px) { .glyphs { grid-template-columns: repeat(10, 1fr); gap: 16px 14px; } }
+.glyphs img { width: 100%; max-width: 72px; margin: 0 auto;
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 0 var(--shadow)); }
+.pixel-card { margin-top: 36px; max-width: 760px; }
+/* かぴパラは、広い画面では見出しの右に。せまい画面では見出しに重なるので、絵の一覧の下に置く */
+.mascot { display: block; width: 136px; margin: 32px auto 0;
+  filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 8px 0 var(--shadow)); }
+@media (min-width: 720px) { .mascot { position: absolute; right: 20px; top: -12px; width: 176px; margin: 0; } }
+
+/* 保護者の方へ */
+.features { display: grid; gap: 22px; margin-top: 36px; }
+@media (min-width: 720px) { .features { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .features { grid-template-columns: repeat(3, 1fr); } }
+.feature h3 { display: flex; align-items: center; gap: 10px; font-size: 21px; line-height: 1.35; margin-bottom: 6px; }
+.tile { flex: none; width: 22px; height: 22px; background: var(--mode); border: 3px solid var(--ink);
+  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.45), inset -3px -3px 0 rgba(0, 0, 0, 0.25); }
+
+/* Pro */
+.pro-icons { display: flex; gap: 18px; margin-top: 24px; }
+.pro-icons img { width: 64px; height: 64px;
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 0 var(--shadow)); }
+
+/* よくある質問（details は スクリプト無しで開け閉めできる） */
+.faq { margin-top: 32px; max-width: 820px; }
+.faq details { background: #fff; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); margin-top: 16px; }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 700; display: flex; gap: 12px; align-items: baseline; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '＋'; margin-left: auto; font-weight: 400; }
+.faq details[open] summary::after { content: '－'; }
+.qa { flex: none; font-family: 'Dot', sans-serif; font-weight: 400; color: #fff; background: #41757E; padding: 0 9px; line-height: 1.7; }
+.faq .answer { display: flex; gap: 12px; padding: 0 20px 18px; }
+.faq .answer .qa { background: #E8433F; }
+
+/* お問い合わせ・おわり */
+.contact { margin-top: 32px; max-width: 760px; }
+.contact a { word-break: break-all; }
+footer { background: var(--ink); color: #D8DCE3; font-size: 14px; padding: 28px 0 40px; }
+footer a { color: #fff; }
+footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; }
+</style>
 </head>
 <body>
-  <main>
-    <div class="brand">Pika<span class="tail">para</span></div>
-    <p class="tagline">いっしゅんで おぼえる、あたまの トレーニング。</p>
-
-    <h2>アプリについて</h2>
-    <p>
-      ピカパラは、一瞬だけ見せた絵・数字・色を、消えたあとに答える知育アプリです。
-      出てきた順番をおぼえる「フラッシュイラスト」、流れる数を足す「フラッシュ暗算」、キューブの面の色をおぼえる「フラッシュキューブ」の3つを、未就学のお子さまから大人まで遊べます。
-      学習の記録はすべて端末内に保存され、遊ぶあいだは通信を使いません。
-    </p>
-
-    <h2>お問い合わせ</h2>
-    <div class="card">
-      <p>ご意見・ご要望・不具合のご報告は、メールでお気軽にご連絡ください。</p>
-      <p>メール: <a href="mailto:ogilab.apps@gmail.com">ogilab.apps@gmail.com</a></p>
-    </div>
-
-    <h2>プライバシーポリシー</h2>
-    <p><a href="./privacy.html">プライバシーポリシー</a></p>
-
-    <h2 lang="en">English</h2>
-    <p lang="en">
-      Pikapara is a flash-memory trainer for children and adults, with three games:
-      Flash Pictures (remember the order), Flash Math (add the numbers as they flash)
-      and Flash Cube (remember the colors on a cube).
-      Records stay on your device, and practice needs no network.<br />
-      For support, feedback, or bug reports, email <a href="mailto:ogilab.apps@gmail.com">ogilab.apps@gmail.com</a>.<br />
-      <a href="./privacy-en.html">Privacy Policy</a>
-    </p>
-    <footer>© 2026 ogilab</footer>
-  </main>
+<header class="hero">
+<img class="spark" src="./assets/sparkle.png" alt="" width="160" height="160" style="left:3%;top:120px;width:160px">
+<img class="spark" src="./assets/sparkle.png" alt="" width="96" height="96" style="left:46%;top:40px;width:96px">
+<img class="spark" src="./assets/sparkle.png" alt="" width="160" height="160" style="left:90%;top:70%;width:160px">
+<div class="wrap">
+<div class="bar"><a class="brand px" href="./"><img class="pixel" src="./assets/icon.png" alt="" width="52" height="52">ピカパラ</a>
+<a class="lang" href="./en.html" lang="en" hreflang="en">English</a></div>
+<div class="hero-grid">
+<div>
+<h1 class="px"><span class="small">一瞬だけ、</span><span class="big">パッ！</span></h1>
+<p class="pill px"><span>瞬間記憶とフラッシュ暗算の知育アプリ</span></p>
+<p class="lead">一瞬だけ光る絵・数字・色を、頭の中に残す。幼稚園から大人まで、42段階でむりなく進みます。</p>
+<a class="btn px" href="https://apps.apple.com/app/id6805305094">App Store で見る</a>
+<p class="note">iPhone・iPad ／ 広告なし ／ アカウント登録なし</p>
+</div>
+<div class="media frame"><div><div>
+<video class="pv" src="./assets/pv.mp4" poster="./assets/pv-poster.png" width="1080" height="1080" autoplay muted loop playsinline controls preload="metadata" aria-label="ピカパラの紹介動画（27秒。音は最初は出ません）"></video>
+<img class="pv-still" src="./assets/pv-poster.png" alt="ピカパラの紹介動画（27秒。音は最初は出ません）" width="1080" height="1080">
+</div></div></div>
+</div>
+</div>
+</header>
+<main>
+<section class="sec cream" id="games">
+<div class="wrap">
+<p class="kicker px">一瞬だけ見て、消えたら答える</p>
+<h2 class="title px">3つの あそび</h2>
+<div class="cards">
+<article class="card game red">
+<div class="game-head"><img class="pixel" src="./assets/mode-sequence.png" alt="" width="56" height="56"><h3 class="px">フラッシュイラスト</h3></div>
+<div class="card-body"><p><span class="tag px">全10レベル</span></p><p>絵が1枚ずつ、パッと現れて消えます。出てきた順番どおりに並べ直します。レベルが上がると、にたものだけが並びます。</p></div>
+<div class="shot"><div class="media phone  frame"><div><div><img src="./assets/ja/02-flash-picture.png" alt="フラッシュイラスト" width="860" height="1864" loading="lazy"></div></div></div></div>
+</article>
+<article class="card game blue">
+<div class="game-head"><img class="pixel" src="./assets/mode-anzan.png" alt="" width="56" height="56"><h3 class="px">フラッシュ暗算</h3></div>
+<div class="card-body"><p><span class="tag px">全20レベル</span></p><p>数字が次々に流れます。ぜんぶ足した答えを入力します。1桁から3桁へ進み、途中からひき算も混ざります。</p></div>
+<div class="shot"><div class="media phone  frame"><div><div><img src="./assets/ja/03-flash-math.png" alt="フラッシュ暗算" width="860" height="1864" loading="lazy"></div></div></div></div>
+</article>
+<article class="card game purple">
+<div class="game-head"><img class="pixel" src="./assets/mode-cube.png" alt="" width="56" height="56"><h3 class="px">フラッシュキューブ</h3></div>
+<div class="card-body"><p><span class="tag px">全12レベル</span></p><p>キューブの面の色が、一瞬だけ見えて消えます。同じ色にぬって答えます。最後は、見た面を頭の中でくるっと回してから。</p></div>
+<div class="shot"><div class="media phone  frame"><div><div><img src="./assets/ja/04-flash-cube.png" alt="フラッシュキューブ" width="860" height="1864" loading="lazy"></div></div></div></div>
+</article>
+</div>
+</div>
+</section>
+<section class="sec green color" id="levels">
+<img class="spark" src="./assets/sparkle.png" alt="" width="160" height="160" style="left:85%;top:40px;width:160px">
+<img class="spark" src="./assets/sparkle.png" alt="" width="96" height="96" style="left:2%;top:75%;width:96px">
+<div class="wrap">
+<p class="kicker px">幼稚園から大人まで</p>
+<h2 class="title px">42レベルの すごろく</h2>
+<div class="split">
+<div class="card"><div class="card-body"><p>はじめに「あそぶ人」を選ぶと、ちょうどいいレベルから始まります。1セットで8割正解すると、次のレベルへ。昇級の条件はこれひとつだけなので、お子さんにも説明できます。</p><div class="bands px"><span>幼稚園・保育園</span><span>小学1〜2年生</span><span>小学3年生以上</span><span>大人（脳トレに）</span></div></div></div>
+<div class="media phone  frame"><div><div><img src="./assets/ja/05-level-map.png" alt="42レベルの すごろく" width="860" height="1864" loading="lazy"></div></div></div>
+</div>
+</div>
+</section>
+<section class="sec red color" id="pixel">
+<img class="spark" src="./assets/sparkle.png" alt="" width="96" height="96" style="left:70%;top:30px;width:96px">
+<img class="spark" src="./assets/sparkle.png" alt="" width="160" height="160" style="left:4%;top:60%;width:160px">
+<div class="wrap">
+<p class="kicker px">かぴパラも、問題の絵60種類も</p>
+<h2 class="title px">ぜんぶ ドット絵</h2>
+<div class="card pixel-card"><div class="card-body"><p>画面も、マスコットのかぴパラも、問題の絵60種類も、ドット絵で描きました。</p><p class="muted">問題の絵とフラッシュ暗算の数字は、設定の「絵のスタイル」「数字のスタイル」で前の見た目にも戻せます。</p></div></div>
+<div class="glyphs"><img class="pixel" src="./assets/glyphs/acorn.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/airplane.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/ambulance.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/apple.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/backpack.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/ball.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/banana.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/bicycle.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/books.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/bread.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/broccoli.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/bus.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/cake.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/car.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/carrot.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/cat.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/cherryBlossom.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/chick.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/clock.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/dog.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/donut.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/elephant.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/excavator.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/fireEngine.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/frog.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/grapes.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/hamburger.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/helicopter.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/horse.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/hotAirBalloon.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/key.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/lion.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/mapleLeaf.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/moon.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/mountain.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/octopus.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/palm.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/pencil.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/penguin.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/pig.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/pizza.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/present.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/rabbit.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/rainbow.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/rocket.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/scissors.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/ship.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/shirt.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/sneaker.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/snowflake.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/star.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/strawberry.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/sun.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/sunflower.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/teddyBear.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/train.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/umbrella.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/watermelon.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/wave.png" alt="" width="128" height="128" loading="lazy"><img class="pixel" src="./assets/glyphs/whale.png" alt="" width="128" height="128" loading="lazy"></div>
+<img class="mascot pixel" src="./assets/mascot-happy.png" alt="" width="192" height="192">
+</div>
+</section>
+<section class="sec cream" id="parents">
+<div class="wrap">
+<p class="kicker px">保護者の方へ</p>
+<h2 class="title px">安心して わたせる</h2>
+<div class="features">
+<div class="card feature"><div class="card-body"><h3 class="px"><span class="tile red"></span>広告なし</h3><p>広告を一切表示しません。</p></div></div>
+<div class="card feature"><div class="card-body"><h3 class="px"><span class="tile blue"></span>登録なし</h3><p>アカウント登録はありません。</p></div></div>
+<div class="card feature"><div class="card-body"><h3 class="px"><span class="tile green"></span>通信なしで遊べる</h3><p>学習に通信は使いません。機内モードのままで遊べます。</p></div></div>
+<div class="card feature"><div class="card-body"><h3 class="px"><span class="tile purple"></span>集めない</h3><p>個人情報を収集しません。利用状況の解析ツールも入れていません。</p></div></div>
+<div class="card feature"><div class="card-body"><h3 class="px"><span class="tile teal"></span>大人の確認</h3><p>記録の削除・お支払い・アプリの外へ移る操作の前に、大人向けの確認（2桁×1桁のかけ算）が入ります。</p></div></div>
+<div class="card feature"><div class="card-body"><h3 class="px"><span class="tile red"></span>ひらがな・漢字・英語</h3><p>まだ漢字が読めないお子さんには、画面をすべてひらがなにできます。学習レポートで1週間のようすも見られます。</p></div></div>
+</div>
+</div>
+</section>
+<section class="sec blue color" id="ipad">
+<img class="spark" src="./assets/sparkle.png" alt="" width="160" height="160" style="left:88%;top:50px;width:160px">
+<div class="wrap">
+<p class="kicker px">iPhone でも</p>
+<h2 class="title px">iPad でも</h2>
+<div class="split">
+<div class="card"><div class="card-body"><p>ご家庭の iPad でも遊べます（画面は縦向きです）。Pro は、同じ Apple ID の iPhone と iPad の両方で使えます（「購入を復元する」）。ファミリー共有にも対応しています。</p><p class="muted">学習の記録は端末ごとに保存されます。設定から書き出して、別の端末で読み込めます。</p></div></div>
+<div class="media tablet frame"><div><div><img src="./assets/ja/ipad-home.png" alt="iPad でも" width="2064" height="2752" loading="lazy"></div></div></div>
+</div>
+</div>
+</section>
+<section class="sec purple color" id="pro">
+<img class="spark" src="./assets/sparkle.png" alt="" width="160" height="160" style="left:80%;top:40px;width:160px">
+<img class="spark" src="./assets/sparkle.png" alt="" width="96" height="96" style="left:2%;top:70%;width:96px">
+<div class="wrap">
+<p class="kicker px">ピカパラ Pro</p>
+<h2 class="title px">買い切りで、​ぜんぶ</h2>
+<div class="card pixel-card"><div class="card-body"><p>はじめのレベルは無料で、何回でも遊べます。記録も残ります。Pro にすると、すべての42レベルと「自由設定」（問題数・速さ・色の数を自分で決める）が使えます。</p><p class="muted">一度きりの買い切りです。月額・年額はありません。</p></div></div>
+<div class="pro-icons"><img class="pixel" src="./assets/mode-sequence.png" alt="" width="64" height="64"><img class="pixel" src="./assets/mode-anzan.png" alt="" width="64" height="64"><img class="pixel" src="./assets/mode-cube.png" alt="" width="64" height="64"></div>
+</div>
+</section>
+<section class="sec cream" id="faq">
+<div class="wrap">
+<h2 class="title px">よくある 質問</h2>
+<div class="faq">
+<details><summary><span class="qa">Q</span><span>何歳から遊べますか？</span></summary><div class="answer"><span class="qa">A</span><p>幼稚園・保育園のお子さんから大人まで遊べます。はじめに「あそぶ人」を選ぶと、ちょうどいいレベルから始まります。</p></div></details>
+<details><summary><span class="qa">Q</span><span>前の見た目（イラストの絵）に戻せますか？</span></summary><div class="answer"><span class="qa">A</span><p>問題の絵とフラッシュ暗算の数字は、設定の「絵のスタイル」「数字のスタイル」から前の見た目に戻せます。画面とかぴパラは、ドット絵のままです。</p></div></details>
+<details><summary><span class="qa">Q</span><span>機種変更のとき、記録は引き継げますか？</span></summary><div class="answer"><span class="qa">A</span><p>自動では引き継がれません。設定の「記録を書き出す」で書き出して、新しい端末の「記録を読み込む」で読み込めます（読み込むと、その端末の記録は置き換わります）。</p></div></details>
+<details><summary><span class="qa">Q</span><span>Pro を別の端末でも使えますか？</span></summary><div class="answer"><span class="qa">A</span><p>同じ Apple ID なら、Pro の画面の「購入を復元する」で使えます。ファミリー共有にも対応しています。</p></div></details>
+<details><summary><span class="qa">Q</span><span>通信はしますか？</span></summary><div class="answer"><span class="qa">A</span><p>遊ぶのに通信は要りません（機内モードでも遊べます）。通信するのは、Pro の購入状態の確認・購入・復元のときだけです。</p></div></details>
+<details><summary><span class="qa">Q</span><span>教室や施設でも使えますか？</span></summary><div class="answer"><span class="qa">A</span><p>アカウント登録も通信の設定も要らないので、そのまま使いはじめられます。Pro の「自由設定」なら記録を残さずに遊べるので、1台を何人かで使うときに向いています。</p></div></details>
+</div>
+</div>
+</section>
+<section class="sec teal color" id="support">
+<div class="wrap">
+<h2 class="title px">お問い合わせ</h2>
+<div class="card contact"><div class="card-body"><p>ご意見・ご要望・不具合のご報告は、メールでお気軽にご連絡ください。</p><p>メール: <a href="mailto:ogilab.apps@gmail.com">ogilab.apps@gmail.com</a></p><p><a href="./privacy.html">プライバシーポリシー</a></p></div></div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<p class="links"><a href="https://apps.apple.com/app/id6805305094">App Store</a><a href="./privacy.html">プライバシーポリシー</a><a href="./en.html" lang="en">English</a></p>
+<p>© 2026 ogilab</p>
+</div>
+</footer>
 </body>
 </html>
